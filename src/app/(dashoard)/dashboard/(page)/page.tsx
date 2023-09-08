@@ -1,4 +1,4 @@
-import MobileChatLayout from "@components/MobileChatLayout";
+
 import { getFriendsByUserId } from "@helpers/get-friends-by-user-id";
 import { fetchRedis } from "@helpers/redis";
 import { authOptions } from "@lib/auth";
@@ -22,8 +22,9 @@ const page = async () => {
         `chat:${chatHrefConstructor(session.user.id, friend.id)}:messages`,
         -1,
         -1
-      ) as string;
-      const lastMessage = JSON.parse(lastMessageRaw) as Message;
+      )as string;
+
+      const lastMessage = (await JSON.parse(lastMessageRaw))as Message;
 
       return {
         ...friend,
