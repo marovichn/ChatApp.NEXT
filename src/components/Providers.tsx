@@ -1,13 +1,23 @@
 "use client";
 
-import { FC, ReactNode} from "react";
+import { FC, ReactNode, useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 
 interface ProvidersProps {
-    children: ReactNode
+  children: ReactNode;
 }
 
 const Providers: FC<ProvidersProps> = ({ children }) => {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
+
   return (
     <>
       <Toaster position='top-center' reverseOrder={false} />
