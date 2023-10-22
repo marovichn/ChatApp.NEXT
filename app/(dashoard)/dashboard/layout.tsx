@@ -1,0 +1,95 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ReactNode } from "react";
+import { Icon, Icons } from "@components/Icons";
+import Image from "next/image";
+import SideBarChatList from "@components/SideBarChatList";
+import { getFriendsByUserId } from "@helpers/get-friends-by-user-id";
+import UserOptions from "@components/UserOptions";
+import { fetchRedis } from "@helpers/redis";
+import MobileChatLayout from "@components/MobileChatLayout";
+import { UserButton, auth, currentUser } from "@clerk/nextjs";
+
+interface LayoutProps {
+  children: ReactNode;
+}
+
+const layout = async ({ children }: LayoutProps) => {
+  const { userId } = auth();
+  const user = await currentUser();
+  const initialUnseenReqCount = (
+    (await fetchRedis(
+      "smembers",
+      `user:${userId}:incoming_friend_requests`
+    )) as User[]
+  ).length;
+  if (!userId || !user) notFound();
+
+  const friends = await getFriendsByUserId(userId);
+  const sidebarOptions: SidebarOption[] = [
+    { id: 1, name: "Add friend", href: "/dashboard/add", Icon: "UserPlus" },
+  ];
+
+  interface SidebarOption {
+    id: number;
+    name: string;
+    href: string;
+    Icon: Icon;
+  }
+
+  return (
+    <div className='w-full flex h-screen'>
+      <div className='md:hidden '>
+        <MobileChatLayout
+          friends={friends}
+          sidebarOptions={sidebarOptions}
+          unseenRequestCount={initialUnseenReqCount}
+        />
+      </div>
+      <div className='hidden md:flex h-full w-full max-w-sm grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6'>
+        <Link href='/dashboard' className='flex h-16 shrink-0 items-center'>
+          <Icons.Logo className='h-8 w-auto text-lime-600' />
+        </Link>
+        {friends.length > 0 ? (
+          <div className='text-xs font-semibold leading-6 text-gray-400 '>
+            Your chats
+          </div>
+        ) : (
+          <div className='text-xs font-semibold leading-6 text-gray-400 '>
+            Add some friends
+          </div>
+        )}
+        <nav className='flex flex-1 flex-col'>
+          <ul role='list' className='flex flex-1 flex-col gap-y-7'>
+            <li>
+              <SideBarChatList friends={friends} sessionId={userId} />
+            </li>
+            <UserOptions
+              initialUnseenRequestCount={initialUnseenReqCount}
+              sessionId={userId}
+            />
+
+            <li className='-mx-6 mt-auto flex items-center'>
+              <div className='flex flex-1 items-center gap-x-4 px-6 py-3 text-sm font-semibold leading-6 text-gray-900'>
+                <div className='relative h-8 w-8 bg-gray-50 rounded-full'>
+                  <UserButton />
+                </div>
+
+                <span className='sr-only'>Your profile</span>
+                <div className='flex flex-col'>
+                  <span aria-hidden='true'>{user.firstName}</span>
+                  <span className='text-xs text-zinc-400' aria-hidden='true'>
+                    {user.emailAddresses[0].emailAddress}
+                  </span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      {children}
+    </div>
+  );
+};
+
+export default layout;
