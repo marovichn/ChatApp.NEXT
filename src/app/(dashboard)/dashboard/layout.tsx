@@ -1,51 +1,51 @@
-import { Icon, Icons } from '@/components/Icons'
-import SignOutButton from '@/components/SignOutButton'
-import { authOptions } from '@/lib/auth'
-import { getServerSession } from 'next-auth'
-import Image from 'next/image'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { FC, ReactNode } from 'react'
-import FriendRequestSidebarOptions from '@/components/FriendRequestSidebarOptions'
-import { fetchRedis } from '@/helpers/redis'
-import { getFriendsByUserId } from '@/helpers/get-friends-by-user-id'
-import SidebarChatList from '@/components/SidebarChatList'
-import MobileChatLayout from '@/components/MobileChatLayout'
-import { SidebarOption } from '@/types/typings'
-import UserOptions from '@/components/UserOptions'
+import { Icon, Icons } from "@/components/Icons";
+import SignOutButton from "@/components/SignOutButton";
+import { authOptions } from "@/lib/auth";
+import { getServerSession } from "next-auth";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { FC, ReactNode } from "react";
+import FriendRequestSidebarOptions from "@/components/FriendRequestSidebarOptions";
+import { fetchRedis } from "@/helpers/redis";
+import { getFriendsByUserId } from "@/helpers/get-friends-by-user-id";
+import SidebarChatList from "@/components/SidebarChatList";
+import MobileChatLayout from "@/components/MobileChatLayout";
+import { SidebarOption } from "@/types/typings";
+import UserOptions from "@/components/UserOptions";
 
 interface LayoutProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 // Done after the video and optional: add page metadata
 export const metadata = {
-  title: 'Sendio | Dashboard',
-  description: 'Your dashboard',
-}
+  title: "Sendio | Dashboard",
+  description: "Your dashboard",
+};
 
 const sidebarOptions: SidebarOption[] = [
   {
     id: 1,
-    name: 'Add friend',
-    href: '/dashboard/add',
-    Icon: 'UserPlus',
+    name: "Add friend",
+    href: "/dashboard/add",
+    Icon: "UserPlus",
   },
-]
+];
 
 const Layout = async ({ children }: LayoutProps) => {
-  const session = await getServerSession(authOptions)
-  if (!session) notFound()
+  const session = await getServerSession(authOptions);
+  if (!session) notFound();
 
-  const friends = await getFriendsByUserId(session.user.id)
-  console.log('friends', friends)
+  const friends = await getFriendsByUserId(session.user.id);
+  console.log("friends", friends);
 
   const unseenRequestCount = (
     (await fetchRedis(
-      'smembers',
+      "smembers",
       `user:${session.user.id}:incoming_friend_requests`
     )) as User[]
-  ).length
+  ).length;
 
   return (
     <div className='w-full flex h-screen'>
@@ -59,7 +59,7 @@ const Layout = async ({ children }: LayoutProps) => {
       </div>
 
       <div className='hidden md:flex h-full w-full max-w-xs grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6'>
-        <Link href="/dashboard" className='flex items-center justify-start'>
+        <Link href='/dashboard' className='flex items-center justify-start'>
           <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
             S
           </h1>
@@ -110,25 +110,30 @@ const Layout = async ({ children }: LayoutProps) => {
                 </div>
 
                 <span className='sr-only'>Your profile</span>
-                <div className='flex flex-col'>
+                <div className='flex flex-col w-[150px]'>
                   <span aria-hidden='true'>{session.user.name}</span>
-                  <span className='text-xs text-zinc-400' aria-hidden='true'>
-                    {session.user.email}
+                  <span
+                    className='text-xs text-zinc-400 overflow-visible flex-shrink'
+                    aria-hidden='true'
+                  >
+                    {session.user.email?.slice(0, 26).length ===
+                    session.user.email?.length
+                      ? session.user.email
+                      : `${session.user.email?.slice(0, 26)}...`}
                   </span>
                 </div>
               </div>
-
-              <SignOutButton className='h-full aspect-square' />
+              <SignOutButton className='h-full aspect-square mx-1' />
             </li>
           </ul>
         </nav>
       </div>
 
-      <aside className='max-h-screen container py-16 md:py-12 w-full'>
+      <aside className='max-h-screen container pt-16 md:pt-12 w-full'>
         {children}
       </aside>
     </div>
   );
-}
+};
 
-export default Layout
+export default Layout;

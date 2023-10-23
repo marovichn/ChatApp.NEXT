@@ -54,11 +54,11 @@ const ChatInput: FC<ChatInputProps> = ({ chatPartner, chatId }) => {
           className='py-2'
           aria-hidden='true'>
           <div className='py-px'>
-            <div className='h-9' />
+            <div className='h-0' />
           </div>
         </div>
 
-        <div className='absolute right-0 bottom-0 flex justify-between py-2 pl-3 pr-2'>
+        <div className='absolute right-0 top-0 flex justify-between py-2 pl-3 pr-2'>
           <div className='flex-shrin-0'>
             <Button isLoading={isLoading} onClick={sendMessage} type='submit'>
               Post
