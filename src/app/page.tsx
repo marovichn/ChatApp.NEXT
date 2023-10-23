@@ -68,12 +68,12 @@ export default async function Home() {
       <div className='w-full h-full flex justify-center items-center '>
         <div className='flex flex-col justify-center items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-[50vh] bg-white'>
           <p className='text-gray-400 flex items-center justify-center px-20'>
-            In today's fast-paced digital world, communication has evolved into
-            a dynamic, real-time experience, and a chat application is at the
-            forefront of this revolution. Our innovative chat app offers a truly
-            immersive and user-centric experience with a plethora of features
-            that redefine how we connect and interact with friends, family, and
-            colleagues.
+            In today&apos;s fast-paced digital world, communication has evolved
+            into a dynamic, real-time experience, and a chat application is at
+            the forefront of this revolution. Our innovative chat app offers a
+            truly immersive and user-centric experience with a plethora of
+            features that redefine how we connect and interact with friends,
+            family, and colleagues.
           </p>
         </div>
       </div>
@@ -87,9 +87,9 @@ export default async function Home() {
               One of the core pillars of our chat app is real-time
               communication. Say goodbye to the frustrating delays associated
               with traditional messaging; our app ensures that messages are
-              delivered instantly. Whether you're having a quick exchange of
-              thoughts or engaged in a lengthy conversation, real-time messaging
-              keeps your interactions seamless and engaging.
+              delivered instantly. Whether you&apos;re having a quick exchange
+              of thoughts or engaged in a lengthy conversation, real-time
+              messaging keeps your interactions seamless and engaging.
             </p>
           </div>
           <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full pb-10 bg-white'>
@@ -98,10 +98,11 @@ export default async function Home() {
             </h1>
             <p className='text-gray-400 flex items-center justify-center px-20'>
               Building and nurturing your social network is a breeze with our
-              app. We've integrated a robust friend request system that lets you
-              effortlessly connect with people you know or would like to get to
-              know. With just a few clicks, you can send and receive friend
-              requests, allowing you to expand your social circle with ease.
+              app. We&apos;ve integrated a robust friend request system that
+              lets you effortlessly connect with people you know or would like
+              to get to know. With just a few clicks, you can send and receive
+              friend requests, allowing you to expand your social circle with
+              ease.
             </p>
           </div>
         </div>
@@ -114,11 +115,12 @@ export default async function Home() {
             </h1>
             <p className='text-gray-400 flex items-center justify-center px-20'>
               Our chat app understands the value of staying informed without
-              being overwhelmed. We've designed a sophisticated in-app
+              being overwhelmed. We&apos;ve designed a sophisticated in-app
               notification system that keeps you up-to-date with all the latest
-              developments. Whether it's a new message, a friend request, or an
-              important update, you'll receive notifications that are seamlessly
-              integrated into the app, ensuring you never miss a beat.
+              developments. Whether it&apos;s a new message, a friend request,
+              or an important update, you&apos;ll receive notifications that are
+              seamlessly integrated into the app, ensuring you never miss a
+              beat.
             </p>
           </div>
           <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full  pb-24 bg-white'>
@@ -130,9 +132,10 @@ export default async function Home() {
               design that captivates users from the moment they launch the
               application. With an elegant and user-friendly interface, our
               design focuses on simplicity, making navigation a breeze for users
-              of all backgrounds and tech-savviness levels. You'll find that our
-              application's beautiful design doesn't just enhance its visual
-              appeal but also improves functionality and usability.
+              of all backgrounds and tech-savviness levels. You&apos;ll find
+              that our application&apos;s beautiful design doesn&apos;t just
+              enhance its visual appeal but also improves functionality and
+              usability.
             </p>
           </div>
         </div>
@@ -140,12 +143,12 @@ export default async function Home() {
       <div className='w-full h-full flex justify-center items-center '>
         <div className='flex flex-col justify-center items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-[50vh] bg-white'>
           <p className='text-gray-400 flex items-center justify-center px-20'>
-            Our chat app is not just a messaging tool: it's a powerful and
+            Our chat app is not just a messaging tool: it&apos;s a powerful and
             enjoyable means of staying connected with the people who matter
             most. With real-time features, friend requests, in-app
             notifications, and a stunning design, we offer a superior chat
             experience that brings you closer to your friends and contacts in a
-            way that's both engaging and secure. Try our chat app today and
+            way that&apos;s both engaging and secure. Try our chat app today and
             rediscover the joy of communication in the digital age.
           </p>
         </div>
