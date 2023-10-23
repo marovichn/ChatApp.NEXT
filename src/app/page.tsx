@@ -66,7 +66,7 @@ export default async function Home() {
         </div>
       </div>
       <div className='w-full h-full flex justify-center items-center '>
-        <div className='flex flex-col justify-center items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-[50vh] bg-white'>
+        <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full py-20 bg-white'>
           <p className='text-gray-400 flex items-center justify-center px-20'>
             In today&apos;s fast-paced digital world, communication has evolved
             into a dynamic, real-time experience, and a chat application is at
@@ -141,7 +141,7 @@ export default async function Home() {
         </div>
       </div>
       <div className='w-full h-full flex justify-center items-center '>
-        <div className='flex flex-col justify-center items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-[50vh] bg-white'>
+        <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full py-20 bg-white'>
           <p className='text-gray-400 flex items-center justify-center px-20'>
             Our chat app is not just a messaging tool: it&apos;s a powerful and
             enjoyable means of staying connected with the people who matter
