@@ -91,7 +91,7 @@ const Messages: FC<MessagesProps> = ({
                   <span
                     className={cn("ml-2 text-xs", {
                       "text-white": isCurrentUser,
-                      "text-gray-200": !isCurrentUser,
+                      "text-gray-400": !isCurrentUser,
                     })}
                   >
                     {formatTimestamp(message.timestamp)}
