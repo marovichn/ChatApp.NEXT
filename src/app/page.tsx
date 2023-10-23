@@ -55,7 +55,7 @@ export default async function Home() {
       </nav>
       {/* Hero */}
       <div className='w-full h-full flex justify-center items-center '>
-        <div className='flex flex-col justify-center items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-[50vh] bg-white py-20'>
+        <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full py-20 bg-white'>
           <h1 className='text-[60px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-green-600 md:text-[120px] mb-5'>
             Sendio
           </h1>
