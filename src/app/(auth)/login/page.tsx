@@ -28,7 +28,7 @@ const Page: FC = () => {
       <div className='flex min-h-screen items-center justify-center bg-gradient-to-r from-green-600 to-lime-400'>
         <div className='w-full flex flex-col items-center max-w-md space-y-8 border-2 py-12 px-4 sm:px-6 lg:px-8 rounded-xl border-lime-400/60 bg-white'>
           <div className='flex flex-col items-center gap-8 '>
-            <Link href='/dashboard' className='flex items-center justify-start'>
+            <Link href='/' className='flex items-center justify-start'>
               <h1 className='text-[90px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[90px]'>
                 S
               </h1>
