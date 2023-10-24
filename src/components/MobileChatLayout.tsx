@@ -17,7 +17,7 @@ interface MobileChatLayoutProps {
   friends: User[];
   sidebarOptions: SidebarOption[];
   unseenRequestCount: number;
-  session: Session
+  session: Session;
 }
 
 interface SidebarOption {
@@ -150,20 +150,25 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                   </div>
 
                                   <span className='sr-only'>Your profile</span>
-                                  <div className='flex flex-col'>
+                                  <div className='flex flex-col w-[130px]'>
                                     <span aria-hidden='true'>
                                       {session.user.name}
                                     </span>
                                     <span
-                                      className='text-xs text-zinc-400'
+                                      className='text-xs text-zinc-400 overflow-visible flex-shrink'
                                       aria-hidden='true'
                                     >
-                                      {session.user.email}
+                                      {session.user.email?.slice(0, 26)
+                                        .length === session.user.email?.length
+                                        ? session.user.email
+                                        : `${session.user.email?.slice(
+                                            0,
+                                            26
+                                          )}...`}
                                     </span>
                                   </div>
                                 </div>
-
-                                <SignOutButton className='h-full aspect-square' />
+                                <SignOutButton className='h-full aspect-square mx-1' />
                               </li>
                             </ul>
                           </nav>
