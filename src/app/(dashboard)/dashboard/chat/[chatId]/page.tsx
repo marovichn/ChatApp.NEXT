@@ -102,19 +102,25 @@ const page = async ({ params }: PageProps) => {
                 </span>
               </div>
 
-              <span className='text-sm text-gray-600 overflow-hidden'>{chatPartner.email}</span>
+              <span className='text-sm text-gray-600 overflow-hidden'>
+                {chatPartner.email}
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      <Messages
-        chatId={chatId}
-        chatPartner={chatPartner}
-        sessionImg={session.user.image}
-        sessionId={session.user.id}
-        initialMessages={initialMessages}
-      />
+      <div className='flex-1 max-md:overflow-hidden'>
+        <div className='max-md:h-full max-md:overflow-y-auto'>
+          <Messages
+            chatId={chatId}
+            chatPartner={chatPartner}
+            sessionImg={session.user.image}
+            sessionId={session.user.id}
+            initialMessages={initialMessages}
+          />
+        </div>
+      </div>
       <div className='max-md:fixed max-md:w-full max-md:z-50 max-md:left-0 max-md:bottom-[0rem] max-md:px-6 max-md:bg-white pb-3'>
         <ChatInput chatId={chatId} chatPartner={chatPartner} />
       </div>
