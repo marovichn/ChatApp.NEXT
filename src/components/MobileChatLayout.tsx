@@ -158,12 +158,12 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                       className='text-xs text-zinc-400 overflow-visible flex-shrink'
                                       aria-hidden='true'
                                     >
-                                      {session.user.email?.slice(0, 26)
+                                      {session.user.email?.slice(0, 23)
                                         .length === session.user.email?.length
                                         ? session.user.email
                                         : `${session.user.email?.slice(
                                             0,
-                                            26
+                                            23
                                           )}...`}
                                     </span>
                                   </div>
