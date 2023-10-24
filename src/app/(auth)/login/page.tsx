@@ -1,32 +1,32 @@
-'use client'
+"use client";
 
-import Button from '@/components/ui/Button'
-import { FC, useState } from 'react'
-import { signIn } from 'next-auth/react'
-import { toast } from 'react-hot-toast'
-import Link from 'next/link'
-import { Icons } from '@/components/Icons'
-import {AiFillGoogleCircle} from "react-icons/ai"
+import Button from "@/components/ui/Button";
+import { FC, useState } from "react";
+import { signIn } from "next-auth/react";
+import { toast } from "react-hot-toast";
+import Link from "next/link";
+import { Icons } from "@/components/Icons";
+import { AiFillGoogleCircle } from "react-icons/ai";
 
 const Page: FC = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   async function loginWithGoogle() {
-    setIsLoading(true)
+    setIsLoading(true);
     try {
-      await signIn('google')
+      await signIn("google");
     } catch (error) {
       // display error message to user
-      toast.error('Something went wrong with your login.')
+      toast.error("Something went wrong with your login.");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
   return (
     <>
-      <div className='flex min-h-screen items-center justify-center bg-gradient-to-r from-green-600 to-lime-400'>
-        <div className='w-full flex flex-col items-center max-w-md space-y-8 border-2 py-12 px-4 sm:px-6 lg:px-8 rounded-xl border-lime-400/60 bg-white'>
+      <div className='flex min-h-screen sm:items-center justify-center sm:bg-gradient-to-r sm:from-green-600 sm:to-lime-400 max-sm:bg-white'>
+        <div className='w-full flex flex-col items-center max-w-md space-y-8 sm:border-2 py-12 px-4 sm:px-6 lg:px-8 rounded-xl sm:border-lime-400/60 bg-white'>
           <div className='flex flex-col items-center gap-8 '>
             <Link href='/' className='flex items-center justify-start'>
               <h1 className='text-[90px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[90px]'>
@@ -59,6 +59,6 @@ const Page: FC = () => {
       </div>
     </>
   );
-}
+};
 
-export default Page
+export default Page;

@@ -115,7 +115,9 @@ const page = async ({ params }: PageProps) => {
         sessionId={session.user.id}
         initialMessages={initialMessages}
       />
-      <ChatInput chatId={chatId} chatPartner={chatPartner} />
+      <div className='max-md:fixed max-md:w-full max-md:z-50 max-md:left-0 max-md:bottom-[1rem] max-md:px-6 max-md:bg-white'>
+        <ChatInput chatId={chatId} chatPartner={chatPartner} />
+      </div>
     </div>
   );
 };
