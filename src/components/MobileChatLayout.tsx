@@ -49,7 +49,7 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
             <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
               S
             </h1>
-            <Icons.Logo className='text-lime-400 mt-1' size={30}></Icons.Logo>
+            <Icons.Logo className='text-lime-400 mt-[2px]' size={30}></Icons.Logo>
           </div>
         </Link>
         <Button

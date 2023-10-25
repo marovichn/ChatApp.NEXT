@@ -1,12 +1,16 @@
+"use client"
+
+import CarouselDisplay from "@/components/CarouselDisplay";
+import Footer from "@/components/Footer";
 import { Icons } from "@/components/Icons";
-import { authOptions } from "@/lib/auth";
-import { ArrowRight, Send } from "lucide-react";
-import { getServerSession } from "next-auth";
+import { ArrowRight } from "lucide-react";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default async function Home() {
-  const session = await getServerSession(authOptions);
+
+export default function Home() {
+  const session = useSession();
 
   return (
     <main className='w-full h-full bg-gradient-to-r from-green-500/30 to-lime-300/30'>
@@ -21,7 +25,7 @@ export default async function Home() {
         </div>
         <div className='flex-initial'>
           <div className='flex justify-end items-center relative'>
-            {session?.user.id ? (
+            {session?.data?.user.id ? (
               <>
                 <Link
                   href='/dashboard'
@@ -36,7 +40,7 @@ export default async function Home() {
                         fill
                         referrerPolicy='no-referrer'
                         className='rounded-full'
-                        src={session.user.image || ""}
+                        src={session.data.user.image || ""}
                         alt='Your profile picture'
                       />
                     </div>
@@ -153,6 +157,8 @@ export default async function Home() {
           </p>
         </div>
       </div>
+      <CarouselDisplay />
+      <Footer />
     </main>
   );
 }

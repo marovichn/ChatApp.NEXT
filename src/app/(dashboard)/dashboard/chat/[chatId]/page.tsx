@@ -7,7 +7,6 @@ import { getServerSession } from "next-auth";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-// The following generateMetadata functiion was written after the video and is purely optional
 export async function generateMetadata({
   params,
 }: {
@@ -109,9 +108,6 @@ const page = async ({ params }: PageProps) => {
           </div>
         </div>
       </div>
-
-      <div className='flex-1 max-md:overflow-hidden'>
-        <div className='max-md:h-full max-md:overflow-y-auto'>
           <Messages
             chatId={chatId}
             chatPartner={chatPartner}
@@ -119,8 +115,7 @@ const page = async ({ params }: PageProps) => {
             sessionId={session.user.id}
             initialMessages={initialMessages}
           />
-        </div>
-      </div>
+
       <div className='max-md:fixed max-md:w-full max-md:z-50 max-md:left-0 max-md:bottom-[0rem] max-md:px-6 max-md:bg-white pb-3'>
         <ChatInput chatId={chatId} chatPartner={chatPartner} />
       </div>
