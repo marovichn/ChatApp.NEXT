@@ -11,16 +11,16 @@ const Footer = () => {
           </h1>
           <div className='space-x-4'></div>
           <div className='space-x-4'>
-            <a href='#' className='hover:text-blue-400'>
+            <a href='https://www.facebook.com/' className='hover:text-blue-400'>
               <Facebook size={24} />
             </a>
-            <a href='#' className='hover:text-blue-400'>
+            <a href='https://twitter.com/' className='hover:text-blue-400'>
               <Twitter size={24} />
             </a>
-            <a href='#' className='hover:text-red-500'>
+            <a href='https://www.instagram.com/' className='hover:text-red-500'>
               <Instagram size={24} />
             </a>
-            <a href='#' className='hover:text-blue-800'>
+            <a href='https://linkedin.com/' className='hover:text-blue-800'>
               <Linkedin size={24} />
             </a>
           </div>

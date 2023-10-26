@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import CarouselDisplay from "@/components/CarouselDisplay";
 import Footer from "@/components/Footer";
@@ -8,13 +8,12 @@ import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 
-
 export default function Home() {
   const session = useSession();
 
   return (
     <main className='w-full h-full bg-gradient-to-r from-green-500/30 to-lime-300/30'>
-      <nav className=' bg-white w-full flex justify-between items-center mx-auto px-8 h-20 border-b-2 border-lime-300 sticky top-0 bg-scroll bg-opacity-60'>
+      <nav className=' bg-white w-full flex justify-between items-center mx-auto px-8 h-20 border-b-2 border-lime-300 sticky top-0 bg-scroll bg-opacity-60 z-[70]'>
         <div className='inline-flex'>
           <Link href='/dashboard' className='flex items-center justify-start'>
             <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
@@ -112,7 +111,7 @@ export default function Home() {
         </div>
       </div>
       <div className='mx-5'>
-        <div className='w-full h-full flex md:flex-row flex-col justify-center items-center gap-x-5'>
+        <div className='w-full h-full flex lg:flex-row flex-col justify-center items-center gap-x-5'>
           <div className='flex flex-col justify-start items-center m-5 border-2 border-lime-300 rounded-xl py-auto w-full h-full pb-10 bg-white'>
             <h1 className='text-[30px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-lime-300 md:text-[50px] my-10 px-12'>
               In-App <br></br> Notifications:

@@ -4,6 +4,7 @@ import { pusherClient } from "@/lib/pusher";
 import { cn, toPusherKey } from "@/lib/utils";
 import { Message } from "@/lib/validations/message";
 import { format } from "date-fns";
+import { Copy, Edit, Edit2, EyeOff, GripHorizontal, Trash } from "lucide-react";
 import Image from "next/image";
 import { FC, useEffect, useRef, useState } from "react";
 
@@ -23,6 +24,8 @@ const Messages: FC<MessagesProps> = ({
   sessionImg,
 }) => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [visibleMenu, setVisibleMenu] = useState<String[]>([]);
+  console.log(visibleMenu);
 
   useEffect(() => {
     pusherClient.subscribe(toPusherKey(`chat:${chatId}`));
@@ -54,13 +57,25 @@ const Messages: FC<MessagesProps> = ({
 
       {messages.map((message, index) => {
         const isCurrentUser = message.senderId === sessionId;
+        const isCurrentMenuVisible = visibleMenu.includes(message.id);
+        const handleMenu = (id: string) => {
+          if (isCurrentMenuVisible) {
+            setVisibleMenu((p) => {
+              const filteredArray = p.filter((item) => item !== id);
+              return filteredArray;
+            });
+          } else {
+            setVisibleMenu((p) => [...p, id]);
+          }
+        };
 
         const hasNextMessageFromSameUser =
           messages[index - 1]?.senderId === messages[index].senderId;
 
         return (
           <div
-            className='chat-message'
+            className='chat-message group transition'
+            onClick={() => handleMenu(message.id)}
             key={`${message.id}-${message.timestamp}`}
           >
             <div
@@ -78,24 +93,68 @@ const Messages: FC<MessagesProps> = ({
                 )}
               >
                 <span
-                  className={cn("px-4 py-2 rounded-lg inline-block", {
-                    "bg-lime-500 text-white": isCurrentUser,
-                    "bg-gray-200 text-gray-900": !isCurrentUser,
-                    "rounded-br-none":
-                      !hasNextMessageFromSameUser && isCurrentUser,
-                    "rounded-bl-none":
-                      !hasNextMessageFromSameUser && !isCurrentUser,
-                  })}
+                  className={cn(
+                    "px-4 py-2 rounded-lg flex flex-col items-start justify-center",
+                    {
+                      "bg-lime-500 text-white": isCurrentUser,
+                      "bg-gray-200 text-gray-900": !isCurrentUser,
+                      "rounded-br-none":
+                        !hasNextMessageFromSameUser && isCurrentUser,
+                      "rounded-bl-none":
+                        !hasNextMessageFromSameUser && !isCurrentUser,
+                    }
+                  )}
                 >
-                  {message.text}{" "}
-                  <span
-                    className={cn("ml-2 text-xs", {
-                      "text-white": isCurrentUser,
-                      "text-gray-400": !isCurrentUser,
-                    })}
-                  >
-                    {formatTimestamp(message.timestamp)}
-                  </span>
+                  <div className='flex items-center justify-center'>
+                    {message.text}{" "}
+                    <span
+                      className={cn(
+                        "ml-2 text-xs flex flex-col items-end justify-end ",
+                        {
+                          "text-white": isCurrentUser,
+                          "text-gray-400": !isCurrentUser,
+                        }
+                      )}
+                    >
+                      {formatTimestamp(message.timestamp)}
+                      {isCurrentUser && (
+                        <GripHorizontal
+                          size={25}
+                          className='group-hover:text-black/30 transition'
+                        />
+                      )}
+                    </span>
+                  </div>
+                  {isCurrentUser && isCurrentMenuVisible && (
+                    <div
+                      className={cn(
+                        "flex flex-col items-start mt-5 justify-center bg-white w-full rounded-md px-5 text-black gap-y-1 py-4 mb-2",
+                        {
+                          "rounded-br-none": isCurrentUser,
+                          "rounded-bl-none": !isCurrentUser,
+                        }
+                      )}
+                    >
+                      <div className='flex items-center justify-center w-full font-bold mb-3'>
+                        Actions
+                      </div>
+                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
+                        <Copy /> Copy
+                      </div>
+                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
+                        <Edit />
+                        Edit?
+                      </div>
+                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
+                        <EyeOff />
+                        Hide
+                      </div>
+                      <div className='flex items-center rounded-md bg-red-500/80 w-full p-2 text-white font-semibold hover:bg-red-700  transition cursor-pointer gap-x-5 pr-8'>
+                        <Trash />
+                        Delete
+                      </div>
+                    </div>
+                  )}
                 </span>
               </div>
 
