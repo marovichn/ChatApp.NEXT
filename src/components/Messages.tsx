@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { Copy, Edit, Edit2, EyeOff, GripHorizontal, Trash } from "lucide-react";
 import Image from "next/image";
 import { FC, useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 
 interface MessagesProps {
   initialMessages: Message[];
@@ -23,9 +24,13 @@ const Messages: FC<MessagesProps> = ({
   chatPartner,
   sessionImg,
 }) => {
+  const [mounted, setMounted] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [visibleMenu, setVisibleMenu] = useState<String[]>([]);
-  console.log(visibleMenu);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     pusherClient.subscribe(toPusherKey(`chat:${chatId}`));
@@ -48,6 +53,10 @@ const Messages: FC<MessagesProps> = ({
     return format(timestamp, "HH:mm");
   };
 
+  if (!mounted) {
+    return <></>;
+  }
+
   return (
     <div
       id='messages'
@@ -69,13 +78,30 @@ const Messages: FC<MessagesProps> = ({
           }
         };
 
+        const handleAction = (action: string, message: Message) => {
+          switch (action) {
+            case "copy":
+              navigator.clipboard.writeText(message.text);
+              toast.success("Message copied to clipbiard");
+              break;
+            case "edit":
+              console.log(action, message.text);
+              break;
+            case "hide":
+              console.log(action, message.text);
+              break;
+            case "delete":
+              console.log(action, message.text);
+              break;
+          }
+        };
+
         const hasNextMessageFromSameUser =
           messages[index - 1]?.senderId === messages[index].senderId;
 
         return (
           <div
             className='chat-message group transition'
-            onClick={() => handleMenu(message.id)}
             key={`${message.id}-${message.timestamp}`}
           >
             <div
@@ -96,7 +122,8 @@ const Messages: FC<MessagesProps> = ({
                   className={cn(
                     "px-4 py-2 rounded-lg flex flex-col items-start justify-center",
                     {
-                      "bg-lime-500 text-white": isCurrentUser,
+                      "bg-gradient-to-br from-green-500 via-green-400 to-lime-300 text-white":
+                        isCurrentUser,
                       "bg-gray-200 text-gray-900": !isCurrentUser,
                       "rounded-br-none":
                         !hasNextMessageFromSameUser && isCurrentUser,
@@ -105,7 +132,15 @@ const Messages: FC<MessagesProps> = ({
                     }
                   )}
                 >
-                  <div className='flex items-center justify-center'>
+                  <div
+                    onClick={() => handleMenu(message.id)}
+                    className={cn(
+                      "flex items-center justify-between  w-full cursor-default",
+                      {
+                        "cursor-pointer": isCurrentUser,
+                      }
+                    )}
+                  >
                     {message.text}{" "}
                     <span
                       className={cn(
@@ -135,22 +170,38 @@ const Messages: FC<MessagesProps> = ({
                         }
                       )}
                     >
-                      <div className='flex items-center justify-center w-full font-bold mb-3'>
+                      {/* <div className='flex items-center justify-center w-full font-bold mb-3'>
                         Actions
+                      </div> */}
+                      <div
+                        onClick={() => handleAction("copy", message)}
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                      >
+                        <Copy className='text-lime-500' /> Copy
                       </div>
-                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
-                        <Copy /> Copy
+                      <div
+                        onClick={() => handleAction("edit", message)}
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100  transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                      >
+                        <Edit className='text-lime-500' />
+                        Edit
                       </div>
-                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
-                        <Edit />
-                        Edit?
-                      </div>
-                      <div className='flex items-center rounded-md bg-lime-500 w-full p-2 text-white font-semibold hover:bg-lime-600  transition cursor-pointer gap-x-5 pr-8'>
-                        <EyeOff />
+                      <div
+                        onClick={() => handleAction("hide", message)}
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                      >
+                        <EyeOff className='text-lime-500' />
                         Hide
                       </div>
-                      <div className='flex items-center rounded-md bg-red-500/80 w-full p-2 text-white font-semibold hover:bg-red-700  transition cursor-pointer gap-x-5 pr-8'>
-                        <Trash />
+                      <div
+                        onClick={() => handleAction("delete", message)}
+                        /* className='flex items-center rounded-md bg-red-500/80 w-full p-2 text-white font-semibold hover:bg-red-700  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md bg-red-100 hover:bg-red-200 transition-all border-red-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold text-red-500'
+                      >
+                        <Trash className="text-red-500"/>
                         Delete
                       </div>
                     </div>
