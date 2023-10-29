@@ -19,6 +19,7 @@ interface UserOptionsProps {
 const sidebarOptions: SidebarOption[] = [
   { id: 1, name: "Add friend", href: "/dashboard/add", Icon: "UserPlus" },
   { id: 2, name: "All Friends", href: "/dashboard/friends", Icon: "User" },
+  { id: 3, name: "Create Group", href: "/dashboard/create-group", Icon: "PlusCircle" },
 ];
 
 interface SidebarOption {

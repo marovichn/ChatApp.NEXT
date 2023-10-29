@@ -13,6 +13,8 @@ import SidebarChatList from "@/components/SidebarChatList";
 import MobileChatLayout from "@/components/MobileChatLayout";
 import { SidebarOption } from "@/types/typings";
 import UserOptions from "@/components/UserOptions";
+import SidebarGroupList from "@/components/SidebarGroupList";
+import { getGroupsByUserId } from "@/helpers/get-groups-by-user-id";
 
 interface LayoutProps {
   children: ReactNode;
@@ -38,7 +40,10 @@ const Layout = async ({ children }: LayoutProps) => {
   if (!session) notFound();
 
   const friends = await getFriendsByUserId(session.user.id);
-  console.log("friends", friends);
+  let groups= await getGroupsByUserId(session.user.id);
+  if(groups === undefined){
+    groups=[]
+  }
 
   const unseenRequestCount = (
     (await fetchRedis(
@@ -51,6 +56,7 @@ const Layout = async ({ children }: LayoutProps) => {
     <div className='w-full flex h-screen'>
       <div className='md:hidden'>
         <MobileChatLayout
+          groups={groups}
           friends={friends}
           session={session}
           sidebarOptions={sidebarOptions}
@@ -86,7 +92,24 @@ const Layout = async ({ children }: LayoutProps) => {
                 />
               </li>
             ) : (
-              <p className='font-bold -ml-2'>No chats currently</p>
+              <p className='font-bold '>No chats currently</p>
+            )}
+
+            {groups.length > 0 ? (
+              <div className='text-xs font-semibold leading-6 text-gray-400'>
+                Your groups
+              </div>
+            ) : (
+              <div className='text-xs font-semibold leading-6 text-gray-400 '>
+                Create group?
+              </div>
+            )}
+            {groups.length > 0 ? (
+              <li>
+                <SidebarGroupList sessionId={session.user.id} groups={groups} />
+              </li>
+            ) : (
+              <p className='font-bold'>No groups currently</p>
             )}
             <li>
               <ul role='list' className='-mx-2 mt-2 space-y-1'>

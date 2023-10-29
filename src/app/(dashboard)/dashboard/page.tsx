@@ -1,39 +1,51 @@
-import { getFriendsByUserId } from '@/helpers/get-friends-by-user-id'
-import { fetchRedis } from '@/helpers/redis'
-import { authOptions } from '@/lib/auth'
-import { chatHrefConstructor } from '@/lib/utils'
-import { ChevronRight } from 'lucide-react'
-import { getServerSession } from 'next-auth'
-import Image from 'next/image'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { getFriendsByUserId } from "@/helpers/get-friends-by-user-id";
+import { fetchRedis } from "@/helpers/redis";
+import { authOptions } from "@/lib/auth";
+import { chatHrefConstructor } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
+import { getServerSession } from "next-auth";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 const page = async ({}) => {
-  const session = await getServerSession(authOptions)
-  if (!session) notFound()
+  const session = await getServerSession(authOptions);
+  if (!session) notFound();
 
-  const friends = await getFriendsByUserId(session.user.id)
+  const friends = await getFriendsByUserId(session.user.id);
 
   const friendsWithLastMessage = await Promise.all(
     friends.map(async (friend) => {
       const lastMessageRaw = (await fetchRedis(
-        'zrange',
+        "zrange",
         `chat:${chatHrefConstructor(session.user.id, friend.id)}:messages`,
         -1,
         -1
       )) as string[];
+      if (!lastMessageRaw[0]) {
+        return {
+        ...friend,
+        lastMessage:{
+          id:`${friend.id}`+Math.random().toString(),
+          receiverId:session.user.id,
+          senderId:friend.id,
+          text:"Text now ->",
+          timestamp:""
+        }
+      };
+      }
 
-      const lastMessage = JSON.parse(lastMessageRaw[0]) as Message
+      const lastMessage = JSON.parse(lastMessageRaw[0]) as Message;
 
       return {
         ...friend,
         lastMessage,
-      }
+      };
     })
-  )
+  );
 
   return (
-    <div className='container py-12'>
+    <div className='container py-12 flex flex-col gap-y-5'>
       <h1 className='font-bold text-5xl mb-8'>Recent chats</h1>
       {friendsWithLastMessage.length === 0 ? (
         <p className='text-sm text-zinc-500'>Nothing to show here...</p>
@@ -41,7 +53,8 @@ const page = async ({}) => {
         friendsWithLastMessage.map((friend) => (
           <div
             key={friend.id}
-            className='relative bg-zinc-50 border border-zinc-200 p-3 rounded-md'>
+            className='relative bg-zinc-50 border border-zinc-200 p-3 rounded-md'
+          >
             <div className='absolute right-4 inset-y-0 flex items-center'>
               <ChevronRight className='h-7 w-7 text-zinc-400' />
             </div>
@@ -51,7 +64,8 @@ const page = async ({}) => {
                 session.user.id,
                 friend.id
               )}`}
-              className='relative sm:flex'>
+              className='relative sm:flex'
+            >
               <div className='mb-4 flex-shrink-0 sm:mb-0 sm:mr-4'>
                 <div className='relative h-6 w-6'>
                   <Image
@@ -69,8 +83,8 @@ const page = async ({}) => {
                 <p className='mt-1 max-w-md'>
                   <span className='text-zinc-400'>
                     {friend.lastMessage.senderId === session.user.id
-                      ? 'You: '
-                      : ''}
+                      ? "You: "
+                      : ""}
                   </span>
                   {friend.lastMessage.text}
                 </p>
@@ -80,7 +94,7 @@ const page = async ({}) => {
         ))
       )}
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default page;

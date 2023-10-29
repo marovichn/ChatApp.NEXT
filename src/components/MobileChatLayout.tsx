@@ -12,12 +12,17 @@ import SidebarChatList from "./SidebarChatList";
 import SignOutButton from "./SignOutButton";
 import UserOptions from "./UserOptions";
 import { usePathname } from "next/navigation";
+import SidebarGroupList from "./SidebarGroupList";
 
 interface MobileChatLayoutProps {
   friends: User[];
   sidebarOptions: SidebarOption[];
   unseenRequestCount: number;
   session: Session;
+  groups: {
+    name:string,
+    idsToAdd:string[]
+  }[]
 }
 
 interface SidebarOption {
@@ -29,6 +34,7 @@ interface SidebarOption {
 
 const MobileChatLayout: FC<MobileChatLayoutProps> = ({
   friends,
+  groups,
   sidebarOptions,
   session,
   unseenRequestCount,
@@ -49,7 +55,10 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
             <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
               S
             </h1>
-            <Icons.Logo className='text-lime-400 mt-[2px]' size={30}></Icons.Logo>
+            <Icons.Logo
+              className='text-lime-400 mt-[2px]'
+              size={30}
+            ></Icons.Logo>
           </div>
         </Link>
         <Button
@@ -131,6 +140,28 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                 </li>
                               ) : (
                                 <p className='font-bold'>No chats currently</p>
+                              )}
+
+                              {groups.length > 0 ? (
+                                <div className='text-xs font-semibold leading-6 text-gray-400'>
+                                  Your groups
+                                </div>
+                              ) : (
+                                <div className='text-xs font-semibold leading-6 text-gray-400'>
+                                  Create group?
+                                </div>
+                              )}
+                              {groups.length > 0 ? (
+                                <li>
+                                  <SidebarGroupList
+                                    sessionId={session.user.id}
+                                    groups={groups}
+                                  />
+                                </li>
+                              ) : (
+                                <p className='font-bold'>
+                                  No groups currently
+                                </p>
                               )}
                               <UserOptions
                                 initialUnseenRequestCount={unseenRequestCount}

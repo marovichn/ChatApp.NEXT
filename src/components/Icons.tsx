@@ -1,9 +1,10 @@
-import { SendHorizontal, UserPlus, User } from 'lucide-react'
+import { SendHorizontal, UserPlus, User, PlusCircle } from "lucide-react";
 
 export const Icons = {
   Logo: SendHorizontal,
   UserPlus,
-  User
+  User,
+  PlusCircle,
 };
 
-export type Icon = keyof typeof Icons
+export type Icon = keyof typeof Icons;

@@ -28,7 +28,7 @@ const Friends: FC<FriendsProps> = ({ friends, userId }) => {
   };
 
   return (
-    <div>
+    <div className='flex flex-col gap-y-5'>
       {friends.length === 0 ? (
         <p className='text-sm text-zinc-500'>No friends, yet...</p>
       ) : (
@@ -38,7 +38,7 @@ const Friends: FC<FriendsProps> = ({ friends, userId }) => {
             className='relative bg-zinc-50 border border-zinc-200 p-3 rounded-md'
           >
             <div
-              onClick={()=>handleRemove(friend.id)}
+              onClick={() => handleRemove(friend.id)}
               className='absolute right-0 inset-y-0 flex items-center px-5 bg-red-300 cursor-pointer z-40 rounded-r-md'
             >
               <div className='flex gap-x-2 items-center justify-center cursor-pointer'>
