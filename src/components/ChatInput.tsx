@@ -25,7 +25,7 @@ const ChatInput: FC<ChatInputProps> = ({ chatPartner, chatId }) => {
       setInput('')
       textareaRef.current?.focus()
     } catch {
-      toast.error('Something went wrong. Please try again later.')
+      toast.error('This user removed you as a friend, or something went wrong, try reloading.')
     } finally {
       setIsLoading(false)
     }
