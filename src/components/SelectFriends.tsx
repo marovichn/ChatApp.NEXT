@@ -141,6 +141,11 @@ const SelectFriends: FC<SelectFriendsProps> = ({ friends, userId }) => {
           >
             Create
           </Button>
+          {!ableToCreate && (
+            <p className='flex w-full items-center justify-center'>
+              Groups must have name and at least 2 members.
+            </p>
+          )}
         </form>
       )}
     </div>

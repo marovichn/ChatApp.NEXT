@@ -17,6 +17,13 @@ interface Message {
   text: string
   timestamp: number
 }
+interface GroupMessage {
+  id: string
+  senderId: string
+  infoMsg?: boolean
+  text: string
+  timestamp: number
+}
 
 interface FriendRequest {
   id: string

@@ -21,7 +21,9 @@ interface MobileChatLayoutProps {
   session: Session;
   groups: {
     name:string,
-    idsToAdd:string[]
+    members:string[],
+    groupId:string,
+    creator:string
   }[]
 }
 
@@ -48,7 +50,7 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
   }, [pathname]);
 
   return (
-    <div className='fixed z-50 bg-zinc-50 border-b border-zinc-200 top-0 inset-x-0 py-2 px-4'>
+    <div className='fixed z-[55] bg-zinc-50 border-b border-zinc-200 top-0 inset-x-0 py-2 px-4'>
       <div className='w-full flex justify-between items-center'>
         <Link href='/dashboard' className='ml-2'>
           <div className='flex items-center justify-start'>

@@ -9,7 +9,6 @@ export async function POST(req: Request) {
     const body = await req.json();
 
     const { ids: idsToAdd, name } = body;
-    console.log(idsToAdd, name)
 
     idsToAdd.forEach((id: string) => {
       const check = async () => {
@@ -32,34 +31,39 @@ export async function POST(req: Request) {
         status: 400,
       });
     }
+    const sortedMembersIds = [...idsToAdd, session.user.id].sort();
+    const groupId = sortedMembersIds.join("--");
 
-    /*  if (groupExist) {
-      return new Response("Already added this user", { status: 400 });
-    } */
+    const groupExists = await db.get(`group:${groupId}`);
 
-    const groupId = [idsToAdd, session.user.id].join("--");
-
-    const groupExists = await db.get(`group:${groupId}`)
-
-    if(groupExists){
+    if (groupExists) {
       return new Response("This group already exists!", { status: 408 });
     }
 
     await db.sadd(`group:${groupId}:members`, session.user.id);
     await db.sadd(`user:${session.user.id}:groups`, groupId);
-
     idsToAdd.forEach(async (id: string) => {
       await db.sadd(`group:${groupId}:members`, id);
       await db.sadd(`user:${id}:groups`, groupId);
+      await db.set(`user:${id}:group:${groupId}:accepted`, false);
     });
-    await db.set(`group:${groupId}`, { name: name, idsToAdd });
+
+    await db.set(`group:${groupId}:disabled`, false);
+    await db.set(`group:${groupId}:deleted_by_creator`, false);
+
+    await db.set(`group:${groupId}`, {
+      name,
+      members: sortedMembersIds,
+      groupId,
+      creator: session.user.id,
+    });
 
     return new Response("OK");
   } catch (error) {
     if (error instanceof z.ZodError) {
       return new Response("Invalid request payload", { status: 422 });
     }
-    console.log(error)
+    console.log(error);
 
     return new Response("Invalid request", { status: 400 });
   }

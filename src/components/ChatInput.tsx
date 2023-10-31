@@ -7,11 +7,10 @@ import TextareaAutosize from 'react-textarea-autosize'
 import Button from './ui/Button'
 
 interface ChatInputProps {
-  chatPartner: User
   chatId: string
 }
 
-const ChatInput: FC<ChatInputProps> = ({ chatPartner, chatId }) => {
+const ChatInput: FC<ChatInputProps> = ({ chatId }) => {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [input, setInput] = useState<string>('')

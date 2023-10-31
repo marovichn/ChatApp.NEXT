@@ -64,7 +64,7 @@ const Layout = async ({ children }: LayoutProps) => {
         />
       </div>
 
-      <div className='hidden md:flex h-full w-full max-w-xs grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6'>
+      <div className='hidden md:flex h-full w-full max-w-xs grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 z-[55]'>
         <Link href='/dashboard' className='flex items-center justify-start'>
           <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
             S
