@@ -117,7 +117,7 @@ const page = async ({ params }: PageProps) => {
           />
 
       <div className='max-md:fixed max-md:w-full max-md:z-50 max-md:left-0 max-md:bottom-[0rem] max-md:px-6 max-md:bg-white pb-3'>
-        <ChatInput chatId={chatId} chatPartner={chatPartner} />
+        <ChatInput chatId={chatId} />
       </div>
     </div>
   );

@@ -41,12 +41,17 @@ const Messages: FC<MessagesProps> = ({
     const messageHandler = (message: Message) => {
       setMessages((prev) => [message, ...prev]);
     };
+    const deleteMessageHandler = (message: Message) => {
+      setMessages((prev) => [...prev.filter((m) => m.id !== message.id)]);
+    };
 
     pusherClient.bind("incoming-message", messageHandler);
+    pusherClient.bind("deleting-message", deleteMessageHandler);
 
     return () => {
       pusherClient.unsubscribe(toPusherKey(`chat:${chatId}`));
       pusherClient.unbind("incoming-message", messageHandler);
+      pusherClient.bind("deleting-message", deleteMessageHandler);
     };
   }, [chatId]);
 
@@ -82,11 +87,13 @@ const Messages: FC<MessagesProps> = ({
         };
 
         const handleDelete = async (message: Message) => {
-          await axios.delete("/api/delete-message", { data: {
-            message,
-            chatId
-          } });
-          toast.success(`Message [ ${message.text} ] deleted succesfully`)
+          await axios.delete("/api/delete-message", {
+            data: {
+              message,
+              chatId,
+            },
+          });
+          toast.success(`Message [ ${message.text} ] deleted succesfully`);
           router.refresh();
         };
 
