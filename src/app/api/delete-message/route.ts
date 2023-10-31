@@ -22,22 +22,16 @@ export async function DELETE(req: Request) {
       "get",
       `user:${session.user.id}`
     )) as string;
+    const sender = JSON.parse(rawSender) as User;
 
     if (!messageValidated) {
       return new Response("Invalid payload", { status: 400 });
     }
-    await pusherServer.trigger(
-      toPusherKey(`chat:${chatId}`),
-      "deleting_message",
-      message
-    );
 
     await pusherServer.trigger(
-      toPusherKey(`user:${friendId}:chats`),
-      "deleted_message",
-      {
-        message,
-      }
+      toPusherKey(`chat:${chatId}:messages`),
+      "deleting_message",
+      message
     );
 
     // all valid, send the message

@@ -41,19 +41,15 @@ const Messages: FC<MessagesProps> = ({
     const messageHandler = (message: Message) => {
       setMessages((prev) => [message, ...prev]);
     };
-    const deleteMessageHandler = (message: Message) => {
-      setMessages((prev) => [...prev.filter((m) => m.id !== message.id)]);
-    };
+
 
     pusherClient.bind("incoming-message", messageHandler);
-    pusherClient.bind("deleting-message", deleteMessageHandler);
 
     return () => {
       pusherClient.unsubscribe(toPusherKey(`chat:${chatId}`));
       pusherClient.unbind("incoming-message", messageHandler);
-      pusherClient.bind("deleting-message", deleteMessageHandler);
     };
-  }, [chatId]);
+  }, [chatId, messages]);
 
   const scrollDownRef = useRef<HTMLDivElement | null>(null);
 
@@ -95,6 +91,9 @@ const Messages: FC<MessagesProps> = ({
           });
           toast.success(`Message [ ${message.text} ] deleted succesfully`);
           router.refresh();
+          if(location){
+            location.reload();
+          }
         };
 
         const handleAction = (action: string, message: Message) => {
@@ -198,22 +197,6 @@ const Messages: FC<MessagesProps> = ({
                         className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
                       >
                         <Copy className='text-lime-500' /> Copy
-                      </div>
-                      <div
-                        onClick={() => handleAction("edit", message)}
-                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold cursor-pointer hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100  transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
-                      >
-                        <Edit className='text-lime-500' />
-                        Edit
-                      </div>
-                      <div
-                        onClick={() => handleAction("hide", message)}
-                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold cursor-pointer hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
-                      >
-                        <EyeOff className='text-lime-500' />
-                        Hide
                       </div>
                       <div
                         onClick={() => handleAction("delete", message)}
