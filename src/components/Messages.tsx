@@ -3,9 +3,11 @@
 import { pusherClient } from "@/lib/pusher";
 import { cn, toPusherKey } from "@/lib/utils";
 import { Message } from "@/lib/validations/message";
+import axios from "axios";
 import { format } from "date-fns";
 import { Copy, Edit, Edit2, EyeOff, GripHorizontal, Trash } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { FC, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -27,6 +29,7 @@ const Messages: FC<MessagesProps> = ({
   const [mounted, setMounted] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [visibleMenu, setVisibleMenu] = useState<String[]>([]);
+  const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
@@ -78,6 +81,15 @@ const Messages: FC<MessagesProps> = ({
           }
         };
 
+        const handleDelete = async (message: Message) => {
+          await axios.delete("/api/delete-message", { data: {
+            message,
+            chatId
+          } });
+          toast.success(`Message [ ${message.text} ] deleted succesfully`)
+          router.refresh();
+        };
+
         const handleAction = (action: string, message: Message) => {
           switch (action) {
             case "copy":
@@ -91,7 +103,7 @@ const Messages: FC<MessagesProps> = ({
               console.log(action, message.text);
               break;
             case "delete":
-              console.log(action, message.text);
+              handleDelete(message);
               break;
           }
         };
@@ -175,33 +187,33 @@ const Messages: FC<MessagesProps> = ({
                       </div> */}
                       <div
                         onClick={() => handleAction("copy", message)}
-                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold cursor-pointer hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
                       >
                         <Copy className='text-lime-500' /> Copy
                       </div>
                       <div
                         onClick={() => handleAction("edit", message)}
-                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100  transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold cursor-pointer hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100  transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
                       >
                         <Edit className='text-lime-500' />
                         Edit
                       </div>
                       <div
                         onClick={() => handleAction("hide", message)}
-                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold'
+                        /* className='flex items-center rounded-md bg-green-400 w-full p-2 text-white font-semibold cursor-pointer hover:bg-green-500  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md hover:bg-gray-100 transition-all border-lime-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer'
                       >
                         <EyeOff className='text-lime-500' />
                         Hide
                       </div>
                       <div
                         onClick={() => handleAction("delete", message)}
-                        /* className='flex items-center rounded-md bg-red-500/80 w-full p-2 text-white font-semibold hover:bg-red-700  transition cursor-pointer gap-x-5 pr-8' */
-                        className='flex items-center w-full hover:rounded-md bg-red-100 hover:bg-red-200 transition-all border-red-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold text-red-500'
+                        /* className='flex items-center rounded-md bg-red-500/80 w-full p-2 text-white font-semibold cursor-pointer hover:bg-red-700  transition cursor-pointer gap-x-5 pr-8' */
+                        className='flex items-center w-full hover:rounded-md bg-red-100 hover:bg-red-200 transition-all border-red-600 border p-2 gap-x-5 pr-8 rounded-md font-semibold cursor-pointer text-red-500 '
                       >
-                        <Trash className="text-red-500"/>
+                        <Trash className='text-red-500' />
                         Delete
                       </div>
                     </div>
