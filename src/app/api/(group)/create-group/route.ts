@@ -37,6 +37,10 @@ export async function POST(req: Request) {
     const groupExists = await db.get(`group:${groupId}`);
 
     if (groupExists) {
+      const isDisabled = await db.get(`group:${groupId}:disabled`);
+      if (isDisabled) {
+        return new Response("This group is disabled!", { status: 410 });
+      }
       return new Response("This group already exists!", { status: 408 });
     }
 

@@ -30,6 +30,8 @@ export async function POST(req: Request) {
 
     currentGroup.members.forEach(async (memberId) => {
       await db.srem(`user:${memberId}:groups`, groupId);
+      await db.del(`user:${memberId}:group:${groupId}:accepted`);
+      await db.del(`user:${memberId}:group:${groupId}:deleted_by_creator`);
     });
     await db.del(`group:${groupId}`);
 

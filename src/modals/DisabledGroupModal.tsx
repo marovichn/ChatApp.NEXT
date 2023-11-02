@@ -68,23 +68,34 @@ export default function DisabledGroupModal({
                     Somebody probably rejected invite to this group and left.
                   </p>
                   <p>You can still see messages or delete this group.</p>
+                  {isCreator && (
+                    <h1 className='font-extrabold mt-5'>
+                      You are creator of this disabled group. We suggest
+                      deleteing it, and if needed creating it again.
+                      <p>Consult with all the members first.</p>
+                    </h1>
+                  )}
                 </p>
                 <div className='mt-4'>
-                  <button
-                    className='inline-flex mr-3 justify-center rounded-md border border-transparent bg-lime-100 px-4 py-2 text-sm font-medium text-lime-900 hover:bg-lime-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2'
-                    onClick={closeModal}
-                  >
-                    OK
-                  </button>
-                  <button
-                    className='inline-flex justify-center items-center rounded-md border border-transparent bg-red-100 px-4 py-2 text-sm font-medium text-red-900 hover:bg-red-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2'
-                    onClick={handleDeleteForMe}
-                  >
-                    Delete <ArrowRightFromLine className='ml-2' size={18} />
-                  </button>
+                  {!isCreator && (
+                    <button
+                      className='inline-flex mr-3 justify-center rounded-md border border-transparent bg-lime-100 px-4 py-2 text-sm font-medium text-lime-900 hover:bg-lime-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2'
+                      onClick={closeModal}
+                    >
+                      OK
+                    </button>
+                  )}
+                  {!isCreator && (
+                    <button
+                      className='inline-flex justify-center items-center rounded-md border border-transparent bg-red-100 px-4 py-2 text-sm font-medium text-red-900 hover:bg-red-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2'
+                      onClick={handleDeleteForMe}
+                    >
+                      Delete <ArrowRightFromLine className='ml-2' size={18} />
+                    </button>
+                  )}
                   {isCreator && (
                     <button
-                      className='inline-flex justify-center items-center rounded-md border border-transparent bg-red-100 px-4 py-2 text-sm font-medium text-red-900 hover:bg-red-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 ml-3'
+                      className='inline-flex justify-center items-center rounded-md border border-transparent bg-red-100 px-4 py-2 text-sm font-medium text-red-900 hover:bg-red-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2'
                       onClick={handleDeleteForEveryone}
                     >
                       Delete for everyone{" "}

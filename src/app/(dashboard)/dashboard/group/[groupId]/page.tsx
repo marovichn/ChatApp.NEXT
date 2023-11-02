@@ -1,4 +1,6 @@
+import GroupActions from "@/components/GroupActions";
 import GroupInput from "@/components/GroupInpt";
+import GroupMessages from "@/components/GroupMessages";
 import Messages from "@/components/Messages";
 import { fetchRedis } from "@/helpers/redis";
 import { authOptions } from "@/lib/auth";
@@ -6,7 +8,8 @@ import { cn } from "@/lib/utils";
 import { messageArrayValidator } from "@/lib/validations/message";
 import DisabledGroupModal from "@/modals/DisabledGroupModal";
 import NotifyGroupModal from "@/modals/NotifyGroupModal";
-import { User, Users } from "lucide-react";
+
+import { Users } from "lucide-react";
 import { getServerSession } from "next-auth";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -157,11 +160,12 @@ const page = async ({ params }: PageProps) => {
               </span>
             </div>
           </div>
+          <GroupActions groupId={groupId} isCreator={isCreator} />
         </div>
       </div>
-      <Messages
-        chatId={groupId}
-        chatPartner={partnersData[0]}
+      <GroupMessages
+        groupId={groupId}
+        chatPartners={partnersData}
         sessionImg={session.user.image}
         sessionId={session.user.id}
         initialMessages={initialMessages}

@@ -50,8 +50,8 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
   }, [pathname]);
 
   return (
-    <div className='fixed z-[55] bg-zinc-50 border-b border-zinc-200 top-0 inset-x-0 py-2 px-4'>
-      <div className='w-full flex justify-between items-center'>
+    <div className='fixed z-[55] bg-zinc-50 border-b border-zinc-200 top-0 inset-x-0 py-2 px-4 '>
+      <div className='w-full flex justify-between items-center '>
         <Link href='/dashboard' className='ml-2'>
           <div className='flex items-center justify-start'>
             <h1 className='text-[35px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-lime-400 md:text-[35px]'>
@@ -71,11 +71,15 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
         </Button>
       </div>
       <Transition.Root show={open} as={Fragment}>
-        <Dialog as='div' className='relative z-[60]' onClose={setOpen}>
-          <div className='fixed inset-0' />
+        <Dialog
+          as='div'
+          className='relative z-[60] overflow-y-auto'
+          onClose={setOpen}
+        >
+          <div className='fixed inset-0 overflow-y-auto' />
 
-          <div className='fixed inset-0 overflow-hidden'>
-            <div className='absolute inset-0 overflow-hidden'>
+          <div className='fixed inset-0 overflow-y-auto'>
+            <div className='absolute inset-0 overflow-y-auto'>
               <div className='pointer-events-none fixed inset-y-0 left-0 flex max-w-full pr-10'>
                 <Transition.Child
                   as={Fragment}
@@ -86,8 +90,8 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                   leaveFrom='translate-x-0'
                   leaveTo='-translate-x-full'
                 >
-                  <Dialog.Panel className='pointer-events-auto w-screen max-w-md'>
-                    <div className='flex h-full flex-col overflow-hidden bg-white py-6 shadow-xl'>
+                  <Dialog.Panel className='pointer-events-auto w-screen max-w-md overflow-y-auto'>
+                    <div className='flex h-full flex-col overflow-y-auto bg-white py-6 shadow-xl'>
                       <div className='px-4 sm:px-6'>
                         <div className='flex items-start justify-between'>
                           <Dialog.Title className='text-base font-semibold leading-6 text-gray-900'>
@@ -161,9 +165,7 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                   />
                                 </li>
                               ) : (
-                                <p className='font-bold'>
-                                  No groups currently
-                                </p>
+                                <p className='font-bold'>No groups currently</p>
                               )}
                               <UserOptions
                                 initialUnseenRequestCount={unseenRequestCount}

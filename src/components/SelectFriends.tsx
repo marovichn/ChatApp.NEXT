@@ -50,6 +50,12 @@ const SelectFriends: FC<SelectFriendsProps> = ({ friends, userId }) => {
       if (error.request.status === 408) {
         toast.error("This group already exists");
       }
+      if (error.request.status === 410) {
+        toast.error(
+          "This group existed, but is disabled, try contacting initial creator."
+        );
+      }
+
       console.log(error);
     }
   };

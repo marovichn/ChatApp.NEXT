@@ -42,14 +42,13 @@ const Messages: FC<MessagesProps> = ({
       setMessages((prev) => [message, ...prev]);
     };
 
-
     pusherClient.bind("incoming-message", messageHandler);
 
     return () => {
       pusherClient.unsubscribe(toPusherKey(`chat:${chatId}`));
       pusherClient.unbind("incoming-message", messageHandler);
     };
-  }, [chatId, messages]);
+  }, [chatId]);
 
   const scrollDownRef = useRef<HTMLDivElement | null>(null);
 
@@ -91,7 +90,7 @@ const Messages: FC<MessagesProps> = ({
           });
           toast.success(`Message [ ${message.text} ] deleted succesfully`);
           router.refresh();
-          if(location){
+          if (location) {
             location.reload();
           }
         };
@@ -101,12 +100,6 @@ const Messages: FC<MessagesProps> = ({
             case "copy":
               navigator.clipboard.writeText(message.text);
               toast.success("Message copied to clipbiard");
-              break;
-            case "edit":
-              console.log(action, message.text);
-              break;
-            case "hide":
-              console.log(action, message.text);
               break;
             case "delete":
               handleDelete(message);
