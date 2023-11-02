@@ -178,19 +178,22 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                     <Image
                                       fill
                                       referrerPolicy='no-referrer'
-                                      className='rounded-full'
+                                      className='rounded-full flex flex-1'
                                       src={session.user.image || ""}
                                       alt='Your profile picture'
                                     />
                                   </div>
 
                                   <span className='sr-only'>Your profile</span>
-                                  <div className='flex flex-col w-[130px]'>
-                                    <span aria-hidden='true'>
+                                  <div className='flex flex-col w-[100px] '>
+                                    <span aria-hidden='true' className="min-[340px]:block hidden">
                                       {session.user.name}
                                     </span>
+                                    <span aria-hidden='true' className="max-[340px]:block hidden">
+                                      {session.user.name?.slice(0,6)}...
+                                    </span>
                                     <span
-                                      className='text-xs text-zinc-400 overflow-visible flex-shrink'
+                                      className='text-xs text-zinc-400 overflow-visible flex-shrink max-[340px]:hidden'
                                       aria-hidden='true'
                                     >
                                       {session.user.email?.slice(0, 21)
@@ -201,11 +204,23 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                             21
                                           )}...`}
                                     </span>
+                                    <span
+                                      className='text-xs text-zinc-400 overflow-visible flex-shrink max-[340px]:block hidden'
+                                      aria-hidden='true'
+                                    >
+                                      {session.user.email?.slice(0, 6)
+                                        .length === session.user.email?.length
+                                        ? session.user.email
+                                        : `${session.user.email?.slice(
+                                            0,
+                                            6
+                                          )}...`}
+                                    </span>
                                   </div>
                                 </div>
                               </li>
                               <li className='w-full flex items-center pb-2'>
-                               <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
+                                <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
                               </li>
                             </ul>
                           </nav>
