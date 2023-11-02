@@ -17,9 +17,19 @@ const ScrollCarouselComponent = () => {
       alt: "Auth-Navigation-With-Session",
     },
     {
+      key: "10",
+      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Group%20Creation.JPG",
+      alt: "Group-Creation",
+    },
+    {
       key: "3",
       src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Dashboard-PC-Sendio.png?t=2023-10-24T23%3A15%3A51.296Z",
       alt: "Dashboard-PC-Sendio",
+    },
+    {
+      key: "11",
+      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Group%20Messaging.JPG",
+      alt: "Group-Messaging",
     },
     {
       key: "4",
@@ -38,8 +48,18 @@ const ScrollCarouselComponent = () => {
     },
     {
       key: "7",
-      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Mobile-Desktop-Chat-Sednio.png?t=2023-10-24T23%3A16%3A08.283Z",
-      alt: "Mobile-Desktop-Chat",
+      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Group%20Creation.JPG",
+      alt: "Group-Creation",
+    },
+    {
+      key: "8",
+      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Leaving%20Group%20GroupDisabled.JPG",
+      alt: "Group-Leaving",
+    },
+    {
+      key: "9",
+      src: "https://uqeiqzeedyrqjsxnwlia.supabase.co/storage/v1/object/public/Episodes/Group%20Messaging.JPG",
+      alt: "Group-Messaging",
     },
   ];
   return (
