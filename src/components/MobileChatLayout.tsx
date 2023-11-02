@@ -204,7 +204,7 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                   </div>
                                 </div>
                               </li>
-                              <li className='w-full flex items-center'>
+                              <li className='w-full flex items-center pb-2'>
                                <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
                               </li>
                             </ul>

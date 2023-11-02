@@ -147,7 +147,7 @@ const Layout = async ({ children }: LayoutProps) => {
                 </div>
               </div>
             </li>
-            <li className='w-full flex items-center mb-3'>
+            <li className='w-full flex items-center mb-3 pb-2'>
               <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
             </li>
           </ul>
