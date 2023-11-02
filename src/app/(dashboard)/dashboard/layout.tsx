@@ -40,9 +40,9 @@ const Layout = async ({ children }: LayoutProps) => {
   if (!session) notFound();
 
   const friends = await getFriendsByUserId(session.user.id);
-  let groups= await getGroupsByUserId(session.user.id);
-  if(groups === undefined){
-    groups=[]
+  let groups = await getGroupsByUserId(session.user.id);
+  if (groups === undefined) {
+    groups = [];
   }
 
   const unseenRequestCount = (
@@ -120,7 +120,7 @@ const Layout = async ({ children }: LayoutProps) => {
               </ul>
             </li>
 
-            <li className='-mx-6 mt-auto flex items-center'>
+            <li className='-mx-0 mt-auto flex items-center-px-6  items-center border-lime-300 rounded-lg border-2 -mb-5'>
               <div className='flex flex-1 items-center gap-x-4 px-6 py-3 text-sm font-semibold leading-6 text-gray-900'>
                 <div className='relative h-8 w-8 bg-gray-50'>
                   <Image
@@ -146,7 +146,9 @@ const Layout = async ({ children }: LayoutProps) => {
                   </span>
                 </div>
               </div>
-              <SignOutButton className='h-full aspect-square mx-1' />
+            </li>
+            <li className='w-full flex items-center mb-3'>
+              <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
             </li>
           </ul>
         </nav>

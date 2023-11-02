@@ -108,8 +108,8 @@ const page = async ({ params }: PageProps) => {
   return (
     <div className='flex-1 justify-between flex flex-col h-full max-h-[calc(100vh-6rem)]'>
       <div className='max-md:fixed max-md:w-full max-md:z-50 max-md:left-0 max-md:top-[4rem] max-md:px-6 max-md:bg-white'>
-        <div className='flex sm:items-center justify-between py-3 border-b-2 border-gray-200 '>
-          <div className='relative flex items-center space-x-4'>
+        <div className='flex sm:items-center justify-between py-3 border-b-2 border-gray-200 overflow-x-auto'>
+          <div className='relative flex items-center space-x-4 '>
             <div className='flex'>
               {partnersData.map((partner, index: number) => (
                 <div key={index} className='relative w-8 sm:w-12 h-8 sm:h-12'>
@@ -152,7 +152,7 @@ const page = async ({ params }: PageProps) => {
 
               <span className='text-sm text-gray-600 overflow-hidden'>
                 {partnersData.slice(0, 1).map((partner) => (
-                  <p key={partner.email}>You, {partner.email}</p>
+                  <p key={partner.email}>You, {partner.email.slice(0,20)}...</p>
                 ))}
                 <p key={partnersData.length}>
                   + {(partnersData.length - 1).toString()} more

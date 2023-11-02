@@ -20,11 +20,11 @@ interface MobileChatLayoutProps {
   unseenRequestCount: number;
   session: Session;
   groups: {
-    name:string,
-    members:string[],
-    groupId:string,
-    creator:string
-  }[]
+    name: string;
+    members: string[];
+    groupId: string;
+    creator: string;
+  }[];
 }
 
 interface SidebarOption {
@@ -172,9 +172,9 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                 sessionId={session.user.id}
                               />
 
-                              <li className='-mx-6 mt-auto flex items-center'>
+                              <li className='-px-6 mt-auto flex items-center border-lime-300 rounded-lg border-2 -mb-5'>
                                 <div className='flex flex-1 items-center gap-x-4 px-6 py-3 text-sm font-semibold leading-6 text-gray-900'>
-                                  <div className='relative h-8 w-8 bg-gray-50'>
+                                  <div className='relative h-8 w-8 bg-gray-50 rounded-full'>
                                     <Image
                                       fill
                                       referrerPolicy='no-referrer'
@@ -203,7 +203,9 @@ const MobileChatLayout: FC<MobileChatLayoutProps> = ({
                                     </span>
                                   </div>
                                 </div>
-                                <SignOutButton className='h-full aspect-square mx-1' />
+                              </li>
+                              <li className='w-full flex items-center'>
+                               <SignOutButton className='h-full w-full  py-3 bg-gray-100' />
                               </li>
                             </ul>
                           </nav>
