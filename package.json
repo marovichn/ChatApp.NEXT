@@ -28,7 +28,7 @@
     "lucide-react": "^0.288.0",
     "nanoid": "^4.0.2",
     "next": "^13.5.4",
-    "next-auth": "^4.20.1",
+    "next-auth": "^4.23.2",
     "pusher": "^5.1.2",
     "pusher-js": "^8.0.2",
     "react": "18.2.0",
