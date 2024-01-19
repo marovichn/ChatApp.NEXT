@@ -18,15 +18,13 @@ function getGoogleCredentials() {
 
   return { clientId, clientSecret }
 }
-
 export const authOptions: NextAuthOptions = {
   adapter: UpstashRedisAdapter(db),
   session: {
-    strategy: 'jwt',
+    strategy: "jwt",
   },
-
   pages: {
-    signIn: '/login',
+    signIn: "/login",
   },
   providers: [
     GoogleProvider({
@@ -36,39 +34,40 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user }) {
-      const dbUserResult = (await fetchRedis('get', `user:${token.id}`)) as
-        | string
-        | null
+      try {
+        const dbUserResult = await fetchRedis("get", `user:${token.id}`);
+        const dbUser = dbUserResult ? JSON.parse(dbUserResult) : null;
 
-      if (!dbUserResult) {
-        if (user) {
-          token.id = user!.id
+        if (dbUser) {
+          return {
+            id: dbUser.id,
+            name: dbUser.name,
+            email: dbUser.email,
+            picture: dbUser.image,
+          };
         }
-
-        return token
+      } catch (error) {
+        console.error("Error in jwt callback:", error);
       }
 
-      const dbUser = JSON.parse(dbUserResult) as User
-
-      return {
-        id: dbUser.id,
-        name: dbUser.name,
-        email: dbUser.email,
-        picture: dbUser.image,
-      }
+      return token;
     },
     async session({ session, token }) {
-      if (token) {
-        session.user.id = token.id
-        session.user.name = token.name
-        session.user.email = token.email
-        session.user.image = token.picture
+      try {
+        if (token) {
+          session.user.id = token.id;
+          session.user.name = token.name;
+          session.user.email = token.email;
+          session.user.image = token.picture;
+        }
+      } catch (error) {
+        console.error("Error in session callback:", error);
       }
 
-      return session
+      return session;
     },
     redirect() {
-      return '/dashboard'
+      return "/dashboard";
     },
   },
-}
+};
