@@ -1,4 +1,4 @@
-const upstashRedisRestUrl = "https://sharp-swan-48797.upstash.io";
+const upstashRedisRestUrl = "https://suitable-boa-46655.upstash.io";
 
 type Command = 'zrange' | 'sismember' | 'get' | 'smembers' | "set"
 
@@ -10,7 +10,7 @@ export async function fetchRedis(
 
   const response = await fetch(commandUrl, {
     headers: {
-      Authorization: `Bearer Ab6dASQgMDk3ZjJkYmUtOTkyOS00MzA5LWIxMTUtMWQyZDkzOTZlNGQ1ZDY2OWQwOGJhZGE0NGVmYzhhMTBlNmVhNzRiOWRhZmM=`,
+      Authorization: `Bearer AbY_AAIjcDEwYTBkNjQyOTJiYzc0ZDQwOWU2NGZiM2FhODQyNGJiYnAxMA`,
     },
     cache: "no-store",
   });
