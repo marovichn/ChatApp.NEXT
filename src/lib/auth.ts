@@ -1,23 +1,7 @@
-import { NextAuthOptions } from "next-auth";
+import NextAuth, { NextAuthOptions } from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
 import { UpstashRedisAdapter } from "@next-auth/upstash-redis-adapter";
 import { db } from "./db";
-import GoogleProvider from "next-auth/providers/google";
-import { fetchRedis } from "@/helpers/redis";
-
-function getGoogleCredentials() {
-  const clientId = process.env.GOOGLE_CLIENT_ID;
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-
-  if (!clientId || clientId.length === 0) {
-    throw new Error("Missing GOOGLE_CLIENT_ID");
-  }
-
-  if (!clientSecret || clientSecret.length === 0) {
-    throw new Error("Missing GOOGLE_CLIENT_SECRET");
-  }
-
-  return { clientId, clientSecret };
-}
 
 export const authOptions: NextAuthOptions = {
   adapter: UpstashRedisAdapter(db),
@@ -28,41 +12,45 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login",
   },
   providers: [
-    GoogleProvider(getGoogleCredentials()), // Ispravljena upotreba
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: {
+          scope: "openid email profile",
+        },
+      },
+    }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
+    async jwt({ token, user, account }) {
+      if (account && user) {
         token.id = user.id;
-      }
-
-      // Fetch user from Redis if token exists
-      const dbUserResult = await fetchRedis("get", `user:${token.id}`);
-      if (dbUserResult) {
-        const dbUser = JSON.parse(dbUserResult);
-        token = {
-          id: dbUser.id,
-          name: dbUser.name,
-          email: dbUser.email,
-          picture: dbUser.image,
-        };
+        token.accessToken = account.access_token || "";
       }
 
       return token;
     },
     async session({ session, token }) {
       if (token) {
-        session.user.id = token.id;
-        session.user.name = token.name;
-        session.user.email = token.email;
-        session.user.image = token.picture;
+        session.user = {
+          id: token.id as string,
+          name: token.name || "",
+          email: token.email || "",
+          image: token.picture || "",
+        };
+        if (session) {
+          session.accessToken = token.accessToken as string || "";
+        }
+
       }
 
       return session;
     },
-    async redirect({ url, baseUrl }) {
-      // Ensure redirects stay within the app
+    redirect() {
       return "/dashboard";
     },
   },
 };
+
+export default NextAuth(authOptions);
