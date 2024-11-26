@@ -30,8 +30,8 @@ export const authOptions: NextAuthOptions = {
   },
   providers: [
     GoogleProvider({
-      clientId: getGoogleCredentials().clientId,
-      clientSecret: getGoogleCredentials().clientSecret,
+      clientId:'385831711723-an6hk3b7cm3da5hu6vc1oq1toojehkvj.apps.googleusercontent.com',
+      clientSecret: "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",
     }),
   ],
   callbacks: {
