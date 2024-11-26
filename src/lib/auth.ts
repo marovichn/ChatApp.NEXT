@@ -24,38 +24,31 @@ export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
   },
-
   pages: {
     signIn: "/login",
   },
   providers: [
-    GoogleProvider({
-      clientId:'385831711723-an6hk3b7cm3da5hu6vc1oq1toojehkvj.apps.googleusercontent.com',
-      clientSecret: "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",
-    }),
+    GoogleProvider(getGoogleCredentials()), // Ispravljena upotreba
   ],
   callbacks: {
     async jwt({ token, user }) {
-      const dbUserResult = (await fetchRedis("get", `user:${token.id}`)) as
-        | string
-        | null;
-
-      if (!dbUserResult) {
-        if (user) {
-          token.id = user!.id;
-        }
-
-        return token;
+      if (user) {
+        token.id = user.id;
       }
 
-      const dbUser = JSON.parse(dbUserResult) as User;
+      // Fetch user from Redis if token exists
+      const dbUserResult = await fetchRedis("get", `user:${token.id}`);
+      if (dbUserResult) {
+        const dbUser = JSON.parse(dbUserResult);
+        token = {
+          id: dbUser.id,
+          name: dbUser.name,
+          email: dbUser.email,
+          picture: dbUser.image,
+        };
+      }
 
-      return {
-        id: dbUser.id,
-        name: dbUser.name,
-        email: dbUser.email,
-        picture: dbUser.image,
-      };
+      return token;
     },
     async session({ session, token }) {
       if (token) {
@@ -67,7 +60,8 @@ export const authOptions: NextAuthOptions = {
 
       return session;
     },
-    redirect() {
+    async redirect({ url, baseUrl }) {
+      // Ensure redirects stay within the app
       return "/dashboard";
     },
   },
